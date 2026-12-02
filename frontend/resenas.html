@@ -30,56 +30,90 @@
         </div>
     </header>
 
+    <!--CONTENIDO PRINCIPAL-->
+
     <main class="contenedor">
         <div class="encabezado-principal">
-            <h1>Sistema de Reseñas</h1>
-            <p>¿Tienes algunas duda?, dejanos una reseña y te responderemos</p>
+            <h1>Reseñas y Opiniones del Cliente</h1>
+            <p>Conoce la experiencia de nuestros compradores y comparte tu calificación</p>
         </div>
 
 
         <div class="panel-tienda">
-            <!-- SECCIÓN 3: Formulario de reseñas -->
-            <section class="tarjeta" id="registro">
-                <h2 id="tituloFormulario">Envíanos una Reseña</h2>
+            <!-- SECCIÓN 1: Formulario CRUD de Reseñas -->
+            <section class="tarjeta" id="registroResena">
+                <h2 id="tituloFormularioResena">Registrar una Reseña</h2>
 
                 <form id="formularioResena">
-                    <!-- Campo oculto para almacenar el ID en caso de edición -->
+                    <!-- Campo oculto para almacenar el identificador en caso de edición -->
                     <input type="hidden" id="resenaId" value="" />
-                    <input type="hidden" id="fechaHora" value="" />
 
                     <div class="campo">
-                        <label for="nombreCompleto">Nombre completo:</label>
-                        <input type="text" id="nombreCompleto" placeholder="Ej: Laura Ladino" required />
+                        <label for="resenaProducto">Nombre del Producto:</label>
+                        <input type="text" id="resenaProducto" placeholder="Ej: Teclado USB Ergonómico" required />
+                    </div>
 
-                        <!-- <label for="email">Correo electrónico:</label>
-                        <input type="email" id="email" placeholder="Ej: nombre@correo.com" required /> -->
-                        <label for="productosName">Productos:</label>
-                        <select name="productos-lista" id="productosName" required>
-                            <option></option>
+                    <div class="campo">
+                        <label for="resenaCliente">Nombre del Cliente:</label>
+                        <input type="text" id="resenaCliente" placeholder="Ej: Laura Garzón" required />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaCalificacion">Calificación (Estrellas)</label>
+                        <select id="resenaCalificacion" required >
+                            <option value="5">★★★★★ (5 - Excelente)</option>
+                            <option value="4">★★★★☆ (4 - Muy Bueno)</option>
+                            <option value="3">★★★☆☆ (3 - Regular)</option>
+                            <option value="2">★★☆☆☆ (2 - Malo)</option>
+                            <option value="1">★☆☆☆☆ (1 - Muy Malo)</option>
+
                         </select>
                     </div>
 
                     <div class="campo">
-                        <label for="resena">Reseña:</label>
-                        <textarea id="resena" rows="6" placeholder="Escribe tu reseña detallado aquí..."
+                        <label for="resenaEtiquetas">Etiquetas destacadas (separadas por coma):</label>
+                        <input type="text" id="resenaEtiquetas" placeholder="Ej: Envío rápido, Buena Calidad, Recomendado" required />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenasPros">Aspectos Positivos (Pros):</label>
+                        <input type="text" id="resenasPros" placeholder="Ej: Excelente material y muy cómodo" required />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenasContras">Aspectos a Mejorar (Contras):</label>
+                        <input type="text" id="resenasContras" placeholder="Ej: El cable podría ser más largo" required />
+                    </div>
+
+                    <div class="campo">
+                        <label for="resenaComentario">Opinión del Cliente:</label>
+                        <textarea id="resenaComentario" rows="3" placeholder="Escribe tu experiencia con el producto..."
                             required></textarea>
                     </div>
 
                     <div class="acciones-form">
-                        <button type="submit" id="btnGuardar" class="btn btn-guardar">Enviar Reseña</button>
+                        <button type="submit" id="btnGuardarResena" class="btn btn-guardar">Guardar Reseña</button>
+                        <button type="button" id="btnCancelarResena" class="btn btn-cancelar" style="display: none;">Cancelar</button>
                     </div>
                 </form>
             </section>
 
-            <!-- SECCIÓN 4: Lista de Reseñas -->
-            <section class="tarjeta" id="resenas">
-                <h2>Lista de Reseñas</h2>
-                <div id="listaResenas" class="lista-ms">
-                    <!-- Las reseñas se cargan desde app.js -->
+            <!-- SECCIÓN 2: Lista de Reseñas -->
+            <section class="tarjeta" id="seccionListaResenas">
+                <h2>Opiniones Publicadas</h2>
+                <div id="listaResenas" class="lista-resenas">
+                    <!-- Las reseñas se cargan dinámicamente desde app.js -->
                 </div>
             </section>
         </div>
     </main>
+
+    <!--PIE DE PÁGINA (FOOTER)-->
+    <footer class="footer">
+        <div class="contenedor footer-contenido">
+            <p>&copy; 2026 MiTienda Tech - Opiniones y Calificaciones de Cliente</p>
+        </div>
+    </footer>
     <script src="app.js"></script>
 </body>
 

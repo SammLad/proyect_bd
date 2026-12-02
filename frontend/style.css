@@ -883,3 +883,126 @@ textarea:focus {
 .producto:hover .producto-img {
     transform: scale(1.04);
 }
+
+
+
+/* =========================================================
+   ESTILOS PARA RESEÑAS (resenas.html)
+   ========================================================= */
+
+/* 1. Unificar el <select> con el diseño de input y textarea */
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 11px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--sage-primary);
+    box-shadow: 0 0 0 3px rgba(94, 128, 107, 0.15);
+    background-color: var(--surface-white);
+}
+
+select {
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* 2. Cuadrícula de reseñas (misma estructura que productos y contacto) */
+.lista-resenas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+/* 3. Tarjeta individual de reseña (para los elementos generados en app.js) */
+.resena {
+    background-color: #fdf9f8;
+    border: 1px solid var(--blush-soft);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resena:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.resena h3 {
+    font-size: 1.08rem;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+.resena-cliente {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.resena-estrellas {
+    color: #d99b26;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Etiquetas destacadas (pills) */
+.resena-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.etiqueta-pill {
+    background-color: var(--sage-soft);
+    color: var(--sage-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+}
+
+/* Bloques de Pros y Contras */
+.resena-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.86rem;
+    background-color: var(--surface-white);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+}
+
+.resena-pros strong {
+    color: var(--sage-dark);
+}
+
+.resena-contras strong {
+    color: var(--blush-dark);
+}
+
+.resena-comentario {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    font-style: italic;
+}
