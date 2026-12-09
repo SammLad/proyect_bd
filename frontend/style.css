@@ -1006,3 +1006,152 @@ textarea {
     color: var(--text-main);
     font-style: italic;
 }
+
+
+
+/* =========================================================
+   ESTILOS PARA RESEÑAS (Coincide con app.js)
+   ========================================================= */
+
+/* Unificar <select> con input y textarea */
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 11px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--sage-primary);
+    box-shadow: 0 0 0 3px rgba(94, 128, 107, 0.15);
+    background-color: var(--surface-white);
+}
+
+select {
+    cursor: pointer;
+}
+
+/* Cuadrícula de reseñas */
+.lista-resenas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+/* Tarjeta individual generada por JS */
+.tarjeta-resena {
+    background-color: #fdf9f8;
+    border: 1px solid var(--blush-soft);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-resena:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Encabezado: Producto/Cliente a la izquierda, Estrellas a la derecha */
+.resena-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.resena-producto {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.resena-cliente {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.resena-estrellas {
+    color: #d99b26;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Comentario principal */
+.resena-comentario {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+/* Caja de Pros y Contras */
+.resena-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background-color: var(--surface-white);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    font-size: 0.85rem;
+}
+
+.detalle-item {
+    color: var(--text-muted);
+}
+
+.detalle-pros strong {
+    color: var(--sage-dark);
+}
+
+.detalle-contras strong {
+    color: var(--blush-dark);
+}
+
+/* Etiquetas (Array de MongoDB) */
+.resena-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.etiqueta-mongo {
+    background-color: var(--sage-soft);
+    color: var(--sage-dark);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+}
+
+/* Pie de tarjeta: Fecha y botones */
+.resena-footer {
+    border-top: 1px solid var(--border-light);
+    padding-top: 10px;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resena-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
