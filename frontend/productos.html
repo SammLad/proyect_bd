@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MiTienda — Gestión de Productos</title>
+    <title>Productos | MiTienda</title>
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet" />
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -32,50 +32,58 @@
         </div>
     </header>
 
-    <!-- ===== CONTENIDO PRINCIPAL ===== -->
-    <main class="contenedor" id="inicio">
-        <div class="encabezado-principal">
-            <h1>Sistema de Gestión de Productos</h1>
-            <p>Panel de control conectado a MySQL y Express</p>
+    <!-- ENCABEZADO DE SECCIÓN CON DEGRADADO -->
+    <section class="page-header" id="inicio">
+        <div class="contenedor">
+            <span class="badge">Módulo Relacional · MySQL + Cloudinary</span>
+            <h1>Gestión de Catálogo e Inventario</h1>
+            <p>Administra existencias, precios y fotografías en tiempo real desde un panel unificado</p>
         </div>
+    </section>
 
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main class="contenedor">
         <div class="panel-tienda">
             <!-- SECCIÓN 1: Formulario de Registro -->
             <section class="tarjeta" id="registro">
-                <h2 id="tituloFormulario">Registrar Producto</h2>
+                <div class="tarjeta-header">
+                    <span class="tarjeta-tag">Formulario CRUD</span>
+                    <h2 id="tituloFormulario">Registrar Producto</h2>
+                </div>
 
                 <form id="formularioProducto">
-                    <!-- Campo oculto para almacenar el ID en caso de edición -->
+                    <!-- Campos ocultos para edición y Cloudinary -->
                     <input type="hidden" id="productoId" value="" />
                     <input type="hidden" id="imagenUrlActual" value="" />
 
                     <div class="campo">
-                        <label for="nombre">Nombre del producto:</label>
+                        <label for="nombre">Nombre del Producto</label>
                         <input type="text" id="nombre" placeholder="Ej: Camiseta básica" required />
                     </div>
 
-                    <div class="campo">
-                        <label for="precio">Precio ($):</label>
-                        <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
+                    <div class="fila-doble">
+                        <div class="campo">
+                            <label for="precio">Precio ($)</label>
+                            <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
+                        </div>
+
+                        <div class="campo">
+                            <label for="stock">Stock (unidades)</label>
+                            <input type="number" id="stock" placeholder="Ej: 10" required />
+                        </div>
                     </div>
 
                     <div class="campo">
-                        <label for="stock">Stock (cantidad):</label>
-                        <input type="number" id="stock" placeholder="Ej: 10" required />
-                    </div>
-
-                    <div class="campo">
-                        <label for="imagenArchivo">Imagen del Producto</label>
+                        <label for="imagenArchivo">Imagen del Producto <span
+                                class="label-opcional">(Cloudinary)</span></label>
                         <input type="file" id="imagenArchivo" accept="image/*" class="input-archivo">
-                        <small class="ayuda-campo">Puedes elegir una imagen de tu galería</small>
+                        <small class="ayuda-campo">Formatos sugeridos: JPG, PNG o WEBP desde tu galería</small>
 
-
-                        <!-- Contenedor de vista previa de la imagen seleccionada o actual-->
+                        <!-- Contenedor de vista previa de la imagen seleccionada o actual -->
                         <div id="contenedorVistaPrevia" class="vista-previa-contenedor" style="display: none;">
                             <img id="vistaPreviaImagen" src="" alt="Vista previa del producto">
                             <span id="textoVistaPrevia">Imagen Seleccionada</span>
                         </div>
-
                     </div>
 
                     <div class="acciones-form">
@@ -88,7 +96,14 @@
 
             <!-- SECCIÓN 2: Lista de Productos -->
             <section class="tarjeta" id="productos">
-                <h2>Lista de Productos</h2>
+                <div class="tarjeta-header tarjeta-header-flex">
+                    <div>
+                        <span class="tarjeta-tag">Catálogo en Línea</span>
+                        <h2>Inventario Actual</h2>
+                    </div>
+                    <span class="status-pill"><span class="status-dot"></span> Sincronizado</span>
+                </div>
+
                 <div id="listaProductos" class="lista-productos">
                     <!-- Los productos se cargan desde app.js -->
                 </div>
@@ -96,10 +111,36 @@
         </div>
     </main>
 
-    <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
+    <!-- ===== PIE DE PÁGINA UNIFICADO ===== -->
     <footer class="footer">
-        <div class="contenedor footer-contenido">
-            <p>&copy; 2026 MiTienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Mi<span>Tienda</span></a>
+                <p>Plataforma integral de administración de inventario, catálogo multimedia y gestión de reseñas de
+                    clientes.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="resenas.html">Reseñas</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-tech">
+                <h4>Stack Tecnológico</h4>
+                <ul>
+                    <li>Frontend: HTML5, CSS3, JavaScript</li>
+                    <li>Backend: Node.js &amp; Express</li>
+                    <li>Bases de Datos: MySQL/TiDB &amp; MongoDB</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 MiTienda Tech. Todos los derechos reservados.</p>
+            </div>
         </div>
     </footer>
 

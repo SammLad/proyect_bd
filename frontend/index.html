@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Inicio | Plataforma de Gestión de Inventario</title>
+    <title>MiTienda | Plataforma Integral de Inventario y Reseñas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -30,53 +30,66 @@
         </div>
     </header>
 
-    <!-- HERO BANNER DEBAJO DEL NAVBAR -->
+    <!-- HERO BANNER -->
     <section class="hero-banner">
         <div class="container hero-grid">
             <div class="hero-text">
-                <span class="badge">Arquitectura Web &amp; Base de Datos Relacional</span>
-                <h1>Control centralizado de productos e inventario en tiempo real</h1>
+                <span class="badge">Arquitectura Full-Stack · SQL + NoSQL + Cloud</span>
+                <h1>Control centralizado de inventario, catálogo y experiencia del cliente</h1>
                 <p>
-                    Una solución web full-stack diseñada para optimizar el registro, consulta,
-                    actualización y control de existencias. Conecta una interfaz ágil con un
-                    servidor API REST y almacenamiento persistente en la nube para garantizar
-                    integridad en cada operación.
+                    Una plataforma diseñada para administrar existencias en tiempo real, almacenar
+                    imágenes en la nube y gestionar opiniones verificadas de compradores desde una
+                    interfaz rápida y unificada.
                 </p>
                 <div class="hero-actions">
                     <a href="productos.html" class="btn btn-primary">Gestionar Productos</a>
-                    <a href="#arquitectura" class="btn btn-secondary">Explorar Funcionamiento</a>
+                    <a href="resenas.html" class="btn btn-secondary">Ver Reseñas</a>
                 </div>
             </div>
 
-            <!-- TARJETA VISUAL DECORATIVA DE RESUMEN DEL SISTEMA -->
+            <!-- TARJETA VISUAL DE RESUMEN DEL SISTEMA -->
             <div class="hero-preview-card">
                 <div class="preview-header">
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="preview-title">Estado del Sistema</span>
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                    <span class="preview-title">Panel de Arquitectura · API REST</span>
                 </div>
                 <div class="preview-body">
                     <div class="metric-row">
                         <div>
                             <span class="metric-label">Operaciones Soportadas</span>
-                            <strong class="metric-value">CRUD Completo (REST)</strong>
+                            <strong class="metric-value">CRUD Completo &amp; Multimedia</strong>
                         </div>
-                        <span class="status-pill">Activo</span>
+                        <span class="status-pill">
+                            <span class="status-dot"></span> En línea
+                        </span>
                     </div>
+
                     <div class="divider"></div>
+
                     <div class="metric-grid">
                         <div class="mini-stat">
-                            <span class="mini-label">Backend</span>
+                            <span class="mini-label">Relacional (SQL)</span>
+                            <span class="mini-data">MySQL / TiDB Cloud</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-label">Documental (NoSQL)</span>
+                            <span class="mini-data">MongoDB Atlas</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-label">Servidor API</span>
                             <span class="mini-data">Node.js + Express</span>
                         </div>
                         <div class="mini-stat">
-                            <span class="mini-label">Persistencia</span>
-                            <span class="mini-data">MySQL / Cloud DB</span>
+                            <span class="mini-label">Almacenamiento</span>
+                            <span class="mini-data">Cloudinary CDN</span>
                         </div>
                     </div>
+
                     <div class="preview-note">
-                        Sincronización inmediata entre la vista de catálogo y los registros almacenados en servidor.
+                        Sincronización asíncrona entre el catálogo de productos, las reseñas de clientes y los mensajes
+                        de soporte.
                     </div>
                 </div>
             </div>
@@ -89,37 +102,36 @@
             <div class="pillar-item">
                 <span class="pillar-number">01</span>
                 <div>
-                    <h4>Integridad de Datos</h4>
-                    <p>Validación estructurada antes de cada inserción o cambio.</p>
+                    <h4>Persistencia Híbrida</h4>
+                    <p>Datos estructurados en MySQL y documentos flexibles en MongoDB.</p>
                 </div>
             </div>
             <div class="pillar-item">
                 <span class="pillar-number">02</span>
                 <div>
-                    <h4>Separación Modular</h4>
-                    <p>Vistas independientes para presentación, catálogo y soporte.</p>
+                    <h4>Gestión Multimedia</h4>
+                    <p>Carga y optimización automática de fotografías en Cloudinary.</p>
                 </div>
             </div>
             <div class="pillar-item">
                 <span class="pillar-number">03</span>
                 <div>
-                    <h4>Respuesta Asíncrona</h4>
-                    <p>Actualización dinámica mediante peticiones Fetch sin recargas.</p>
+                    <h4>Interfaz Asíncrona</h4>
+                    <p>Actualización instantánea mediante Fetch API sin recargar la página.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECCIÓN: PROPÓSITO Y CAPACIDADES -->
+    <!-- SECCIÓN: MÓDULOS DE LA PLATAFORMA -->
     <section id="arquitectura" class="features-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Propósito del Proyecto</span>
-                <h2>Diseñado para una administración clara y sin fricciones</h2>
+                <span class="section-tag">Ecosistema del Sistema</span>
+                <h2>Todo lo que necesitas para administrar tu tienda</h2>
                 <p>
-                    El objetivo principal de este desarrollo es reemplazar el control manual
-                    disperso por un entorno web unificado donde cada artículo cuente con
-                    trazabilidad de precio, descripción y disponibilidad.
+                    Reemplaza el control manual disperso por módulos especializados que mantienen
+                    la trazabilidad de tus productos, la voz de tus clientes y tus canales de atención.
                 </p>
             </div>
 
@@ -135,42 +147,44 @@
                             <line x1="12" y1="22.08" x2="12" y2="12"></line>
                         </svg>
                     </div>
-                    <h3>Registro Estructurado</h3>
+                    <h3>Catálogo e Inventario</h3>
                     <p>
-                        Incorpora nuevos productos al catálogo definiendo nombre, categoría o
-                        descripción, precio unitario y unidades disponibles en almacén.
+                        Registra artículos con fotografía, precio y unidades disponibles. Edita existencias
+                        al instante o depura referencias desde una vista limpia.
                     </p>
+                    <a href="productos.html" class="card-link">Abrir inventario →</a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="icon-box icon-box-blush">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                            </polygon>
+                        </svg>
+                    </div>
+                    <h3>Reseñas y Calificaciones</h3>
+                    <p>
+                        Recopila valoraciones de 1 a 5 estrellas, aspectos positivos, puntos de mejora
+                        y etiquetas destacadas almacenadas en MongoDB.
+                    </p>
+                    <a href="resenas.html" class="card-link">Explorar opiniones →</a>
                 </article>
 
                 <article class="feature-card">
                     <div class="icon-box">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                         </svg>
                     </div>
-                    <h3>Edición y Depuración Ágil</h3>
+                    <h3>Bandeja de Contacto</h3>
                     <p>
-                        Modifica precios o ajusta cantidades de stock en cualquier momento,
-                        o retira referencias descontinuadas directamente desde la interfaz.
+                        Centraliza las consultas y solicitudes enviadas por los usuarios con registro
+                        automático de fecha, asunto y seguimiento directo.
                     </p>
-                </article>
-
-                <article class="feature-card">
-                    <div class="icon-box">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                        </svg>
-                    </div>
-                    <h3>Conexión a Base de Datos</h3>
-                    <p>
-                        Toda la información se almacena de forma estructurada en tablas
-                        relacionales, asegurando disponibilidad continua y consultas rápidas.
-                    </p>
+                    <a href="contacto.html" class="card-link">Ir a contacto →</a>
                 </article>
             </div>
         </div>
@@ -186,22 +200,22 @@
 
             <div class="steps-grid">
                 <div class="step-card">
-                    <span class="step-badge">Paso 1</span>
+                    <span class="step-badge">Paso 01</span>
                     <h3>Consulta el Catálogo</h3>
-                    <p>Ingresa a la sección de Productos para visualizar todos los registros almacenados actualmente en
-                        la base de datos.</p>
+                    <p>Ingresa a la sección de Productos para visualizar los registros almacenados junto con su
+                        disponibilidad e imagen.</p>
                 </div>
                 <div class="step-card">
-                    <span class="step-badge">Paso 2</span>
+                    <span class="step-badge">Paso 02</span>
                     <h3>Registra o Actualiza</h3>
-                    <p>Utiliza el formulario de gestión para crear un nuevo ítem o selecciona un producto existente para
-                        editar sus valores.</p>
+                    <p>Crea nuevos ítems, publica reseñas detalladas o selecciona cualquier registro existente para
+                        modificarlo en segundos.</p>
                 </div>
                 <div class="step-card">
-                    <span class="step-badge">Paso 3</span>
-                    <h3>Sincronización Automática</h3>
-                    <p>El servidor procesa la solicitud HTTP, actualiza la base de datos y refleja el cambio al instante
-                        en pantalla.</p>
+                    <span class="step-badge">Paso 03</span>
+                    <h3>Sincronización en la Nube</h3>
+                    <p>La API REST valida los datos, actualiza MySQL o MongoDB según corresponda y refleja los cambios
+                        sin recargar.</p>
                 </div>
             </div>
         </div>
@@ -212,13 +226,14 @@
         <div class="container">
             <div class="cta-banner">
                 <div class="cta-text">
-                    <h2>Accede al módulo de gestión de productos</h2>
-                    <p>Administra el inventario completo, agrega nuevas referencias o revisa las existencias actuales.
-                    </p>
+                    <h2>Comienza a gestionar tu tienda hoy mismo</h2>
+                    <p>Administra el inventario completo, revisa las calificaciones de tus clientes o atiende mensajes
+                        pendientes.</p>
                 </div>
                 <div class="cta-actions">
                     <a href="productos.html" class="btn btn-primary">Ir a Productos</a>
-                    <a href="contacto.html" class="btn btn-outline">Soporte y Contacto</a>
+                    <a href="resenas.html" class="btn btn-secondary">Ver Reseñas</a>
+                    <a href="contacto.html" class="btn btn-outline">Soporte</a>
                 </div>
             </div>
         </div>
@@ -229,14 +244,15 @@
         <div class="container footer-grid">
             <div class="footer-brand">
                 <a href="index.html" class="logo">Mi<span>Tienda</span></a>
-                <p>Sistema de administración de productos y control de inventario conectado a base de datos relacional.
-                </p>
+                <p>Plataforma integral de administración de inventario, catálogo multimedia y gestión de reseñas de
+                    clientes.</p>
             </div>
             <div class="footer-nav">
                 <h4>Navegación</h4>
                 <ul>
                     <li><a href="index.html">Inicio</a></li>
                     <li><a href="productos.html">Productos</a></li>
+                    <li><a href="resenas.html">Reseñas</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
                 </ul>
             </div>
@@ -245,13 +261,13 @@
                 <ul>
                     <li>Frontend: HTML5, CSS3, JavaScript</li>
                     <li>Backend: Node.js &amp; Express</li>
-                    <li>Base de Datos: MySQL / TiDB</li>
+                    <li>Bases de Datos: MySQL/TiDB &amp; MongoDB</li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container">
-                <p>&copy; 2026 MiTienda. Todos los derechos reservados.</p>
+                <p>&copy; 2026 MiTienda Tech. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>

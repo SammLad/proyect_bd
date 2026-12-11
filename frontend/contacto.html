@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
-    <title>Contacto</title>
+    <title>Contacto | MiTienda</title>
 </head>
 
 <body>
@@ -30,39 +29,51 @@
         </div>
     </header>
 
-    <main class="contenedor">
-        <div class="encabezado-principal">
-            <h1>Sistema de Mensajería</h1>
-            <p>¿Tienes algunas duda?, dejanos un mensaje y te responderemos</p>
+    <!-- ENCABEZADO DE SECCIÓN CON DEGRADADO -->
+    <section class="page-header">
+        <div class="contenedor">
+            <span class="badge">Atención al Cliente · MySQL</span>
+            <h1>Sistema de Mensajería y Soporte</h1>
+            <p>¿Tienes alguna duda o solicitud? Déjanos un mensaje y te responderemos a la brevedad</p>
         </div>
+    </section>
 
-
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor">
         <div class="panel-tienda">
-            <!-- SECCIÓN 3: Formulario de mensajes -->
+            <!-- SECCIÓN 1: Formulario de mensajes -->
             <section class="tarjeta" id="registro">
-                <h2 id="tituloFormulario">Envíanos un Mensaje</h2>
+                <div class="tarjeta-header">
+                    <span class="tarjeta-tag">Nuevo Ticket</span>
+                    <h2 id="tituloFormulario">Envíanos un Mensaje</h2>
+                </div>
 
                 <form id="formularioContacto">
-                    <!-- Campo oculto para almacenar el ID en caso de edición -->
+                    <!-- Campos ocultos para compatibilidad -->
                     <input type="hidden" id="mensajeId" value="" />
                     <input type="hidden" id="fechaHora" value="" />
 
-                    <div class="campo">
-                        <label for="nombre">Nombre completo:</label>
-                        <input type="text" id="nombreCompleto" placeholder="Ej: Laura Ladino" required />
+                    <div class="fila-doble">
+                        <div class="campo">
+                            <label for="nombreCompleto">Nombre Completo</label>
+                            <input type="text" id="nombreCompleto" placeholder="Ej: Laura Ladino" required />
+                        </div>
 
-                        <label for="email">Correo electrónico:</label>
-                        <input type="email" id="email" placeholder="Ej: nombre@correo.com" required />
+                        <div class="campo">
+                            <label for="email">Correo Electrónico</label>
+                            <input type="email" id="email" placeholder="Ej: nombre@correo.com" required />
+                        </div>
                     </div>
 
                     <div class="campo">
-                        <label for="asunto">Asunto:</label>
-                        <input type="text" id="asunto" placeholder="Escribe tu asunto aquí..." required />
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" placeholder="Ej: Consulta sobre disponibilidad de stock"
+                            required />
                     </div>
 
                     <div class="campo">
-                        <label for="mensaje">Mensaje:</label>
-                        <textarea id="mensaje" rows="6" placeholder="Escribe tu mensaje detallado aquí..."
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" rows="5" placeholder="Escribe tu mensaje detallado aquí..."
                             required></textarea>
                     </div>
 
@@ -72,15 +83,56 @@
                 </form>
             </section>
 
-            <!-- SECCIÓN 4: Lista de Mensajes -->
+            <!-- SECCIÓN 2: Lista de Mensajes -->
             <section class="tarjeta" id="mensajes">
-                <h2>Lista de Mensajes</h2>
+                <div class="tarjeta-header tarjeta-header-flex">
+                    <div>
+                        <span class="tarjeta-tag">Bandeja de Entrada</span>
+                        <h2>Mensajes Recibidos</h2>
+                    </div>
+                    <span class="status-pill"><span class="status-dot"></span> Sincronizado</span>
+                </div>
+
                 <div id="listaMensajes" class="lista-ms">
                     <!-- Los mensajes se cargan desde app.js -->
                 </div>
             </section>
         </div>
     </main>
+
+    <!-- PIE DE PÁGINA UNIFICADO -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Mi<span>Tienda</span></a>
+                <p>Plataforma integral de administración de inventario, catálogo multimedia y gestión de reseñas de
+                    clientes.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="resenas.html">Reseñas</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-tech">
+                <h4>Stack Tecnológico</h4>
+                <ul>
+                    <li>Frontend: HTML5, CSS3, JavaScript</li>
+                    <li>Backend: Node.js &amp; Express</li>
+                    <li>Bases de Datos: MySQL/TiDB &amp; MongoDB</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 MiTienda Tech. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
     <script src="app.js"></script>
 </body>
 
